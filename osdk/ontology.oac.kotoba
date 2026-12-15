@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3131
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.powerproductionplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3131")
+  (:iri-base "https://itonami.cloud/ns/power-production-plant-operations#")
+
+  (class :power-production-plant-operations/PlantOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:power-production-plant-operations/DomainGovernedArtifact])
+    (:primary-key :power-production-plant-operations/operatorId)
+    (:required [:power-production-plant-operations/operatorId :power-production-plant-operations/operatorName :power-production-plant-operations/certificationLevel :power-production-plant-operations/shiftStart :power-production-plant-operations/shiftEnd :power-production-plant-operations/active :power-production-plant-operations/flagId])
+    (:invariant "No action may be executed unless the governor actor's policyVersion matches the current approved policy and the actor is operational.")
+    (:meaning "Policy enforcement boundary that gates all actor-initiated actions through the governor actor's policy version."))
+
+  (class :power-production-plant-operations/TelemetryReading
+    (:extends [:kotoba/Resource])
+    (:implements [:power-production-plant-operations/DomainGovernedArtifact])
+    (:primary-key :power-production-plant-operations/readingId)
+    (:required [:power-production-plant-operations/readingId :power-production-plant-operations/sensorId :power-production-plant-operations/measuredValue :power-production-plant-operations/unitOfMeasure :power-production-plant-operations/capturedAt :power-production-plant-operations/isAnomalous :power-production-plant-operations/operatorId])
+    (:invariant "A telemetry reading is classified as anomalous only when measuredValue falls outside the configured min and max bounds for its sensorId.")
+    (:meaning "Defines acceptable operating ranges for sensor measurements and triggers anomaly detection when exceeded."))
+
+  (class :power-production-plant-operations/MaintenanceTask
+    (:extends [:kotoba/Resource])
+    (:implements [:power-production-plant-operations/DomainGovernedArtifact])
+    (:primary-key :power-production-plant-operations/taskId)
+    (:required [:power-production-plant-operations/taskId :power-production-plant-operations/taskDescription :power-production-plant-operations/scheduledDate :power-production-plant-operations/estimatedDurationMinutes :power-production-plant-operations/completed :power-production-plant-operations/priority :power-production-plant-operations/operatorId])
+    (:invariant "Each ledger entry's payloadHash must be verifiable against the preceding entry's hash, forming a tamper-evident chain.")
+    (:meaning "Immutable append-only ledger ensuring traceability of all actions taken by actors and operators."))
+
+  (class :power-production-plant-operations/AnomalyFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:power-production-plant-operations/DomainGovernedArtifact])
+    (:primary-key :power-production-plant-operations/flagId)
+    (:required [:power-production-plant-operations/flagId :power-production-plant-operations/severity :power-production-plant-operations/detectedAt :power-production-plant-operations/acknowledged :power-production-plant-operations/resolutionNotes :power-production-plant-operations/readingId])
+    (:invariant "All maintenance tasks and anomaly flags must be explicitly assigned to a PlantOperator; unassigned records are invalid.")
+    (:meaning "Ensures that operational and maintenance history is owned by the plant operator rather than a closed platform."))
+
+  (class :power-production-plant-operations/GovernorActor
+    (:extends [:kotoba/Resource])
+    (:implements [:power-production-plant-operations/DomainGovernedArtifact])
+    (:primary-key :power-production-plant-operations/actorId)
+    (:required [:power-production-plant-operations/actorId :power-production-plant-operations/actorName :power-production-plant-operations/policyVersion :power-production-plant-operations/lastHeartbeat :power-production-plant-operations/operational :power-production-plant-operations/totalActionsExecuted])
+    (:invariant "No action in this ontology may issue generator dispatch, turbine start/stop, load adjustment, or grid-synchronization commands.")
+    (:meaning "Enforces the critical scope boundary that this ontology covers back-office coordination only, never direct equipment control."))
+
+  (class :power-production-plant-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:power-production-plant-operations/DomainGovernedArtifact])
+    (:primary-key :power-production-plant-operations/entryId)
+    (:required [:power-production-plant-operations/entryId :power-production-plant-operations/actionType :power-production-plant-operations/actorId :power-production-plant-operations/occurredAt :power-production-plant-operations/payloadHash :power-production-plant-operations/verified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record in the audit ledger documenting actions taken by the governor actor or operators."))
+
+  (relation :power-production-plant-operations/operatorMonitorsPlant
+    (:from :power-production-plant-operations/PlantOperator)
+    (:to :power-production-plant-operations/TelemetryReading)
+    (:foreign-key :power-production-plant-operations/operatorId))
+
+  (relation :power-production-plant-operations/operatorOwnsMaintenanceTask
+    (:from :power-production-plant-operations/PlantOperator)
+    (:to :power-production-plant-operations/MaintenanceTask)
+    (:foreign-key :power-production-plant-operations/operatorId))
+
+  (relation :power-production-plant-operations/telemetryReadingTriggersAnomaly
+    (:from :power-production-plant-operations/TelemetryReading)
+    (:to :power-production-plant-operations/AnomalyFlag)
+    (:foreign-key :power-production-plant-operations/readingId))
+
+  (relation :power-production-plant-operations/governorActorExecutesAction
+    (:from :power-production-plant-operations/GovernorActor)
+    (:to :power-production-plant-operations/AuditLedgerEntry)
+    (:foreign-key :power-production-plant-operations/actorId))
+
+  (relation :power-production-plant-operations/anomalyFlagAssignedToOperator
+    (:from :power-production-plant-operations/AnomalyFlag)
+    (:to :power-production-plant-operations/PlantOperator)
+    (:foreign-key :power-production-plant-operations/flagId))
+
+  (action :power-production-plant-operations/flag-anomalous-telemetry
+    (:target :power-production-plant-operations/AnomalyFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new anomaly flag when a telemetry reading exceeds configured thresholds, gated by the governor actor's policy."))
+
+  (action :power-production-plant-operations/schedule-maintenance-task
+    (:target :power-production-plant-operations/MaintenanceTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a maintenance task with scheduling parameters, assigned to a plant operator."))
+
+  (action :power-production-plant-operations/acknowledge-anomaly-flag
+    (:target :power-production-plant-operations/AnomalyFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an anomaly flag as acknowledged by the responsible plant operator and records resolution notes."))
+
+  (action :power-production-plant-operations/record-audit-entry
+    (:target :power-production-plant-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger documenting an action taken by the governor actor or an operator."))
+
+  (action :power-production-plant-operations/update-operator-shift
+    (:target :power-production-plant-operations/PlantOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the shift start, shift end, and active status for a plant operator."))
+
+)
