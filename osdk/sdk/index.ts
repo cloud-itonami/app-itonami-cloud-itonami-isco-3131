@@ -1,22 +1,16 @@
-export {
-  acknowledgeAnomalyFlag,
-  flagAnomalousTelemetry,
-  recordAuditEntry,
-  scheduleMaintenanceTask,
-  updateOperatorShift,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AnomalyFlag,
-  AuditLedgerEntry,
-  GovernorActor,
-  MaintenanceTask,
-  PlantOperator,
-  TelemetryReading,
+  RepositoryAnchor,
+  Isco3131ConceptNode,
+  Isco3131CrosswalkEdge,
+  Isco3131Receipt,
+  Isco3131SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
