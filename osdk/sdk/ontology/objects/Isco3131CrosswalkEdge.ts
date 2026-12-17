@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TelemetryReading } from './TelemetryReading.js';
-import type { PlantOperator } from './PlantOperator.js';
+import type { Isco3131ConceptNode } from './Isco3131ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AnomalyFlag {
+export namespace Isco3131CrosswalkEdge {
   export type PropertyKeys =
-    | 'acknowledged'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'detectedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flagId'
     | 'governanceStatus'
-    | 'readingId'
-    | 'resolutionNotes'
-    | 'severity'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedOperators: PlantOperator.ObjectSet;
-    readonly sourceReading: $SingleLinkAccessor<TelemetryReading>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3131ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Acknowledged'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acknowledged: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +58,9 @@ export namespace AnomalyFlag {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,33 +76,39 @@ export namespace AnomalyFlag {
     /**
      *   property status: active
      *
-     *   display name: 'FlagId'
-     */
-    readonly flagId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadingId'
+     *   display name: 'MappingRelation'
      */
-    readonly readingId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionNotes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolutionNotes: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace AnomalyFlag {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AnomalyFlag, AnomalyFlag.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3131CrosswalkEdge, Isco3131CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnomalyFlag.Props = keyof AnomalyFlag.Props,
-  > = $Osdk.Instance<AnomalyFlag, OPTIONS, K>;
+    K extends keyof Isco3131CrosswalkEdge.Props = keyof Isco3131CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3131CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnomalyFlag.Props = keyof AnomalyFlag.Props,
+    K extends keyof Isco3131CrosswalkEdge.Props = keyof Isco3131CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AnomalyFlag extends $ObjectTypeDefinition {
+export interface Isco3131CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AnomalyFlag';
-  primaryKeyApiName: 'flagId';
+  apiName: 'Isco3131CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AnomalyFlag.ObjectSet;
-    props: AnomalyFlag.Props;
-    linksType: AnomalyFlag.Links;
-    strictProps: AnomalyFlag.StrictProps;
-    requiredProps: 'flagId';
-    apiName: 'AnomalyFlag';
-    description: 'A flag raised by the governor-gated actor when telemetry readings deviate from expected operating parameters.';
-    displayName: 'Anomaly Flag';
+    objectSet: Isco3131CrosswalkEdge.ObjectSet;
+    props: Isco3131CrosswalkEdge.Props;
+    linksType: Isco3131CrosswalkEdge.Links;
+    strictProps: Isco3131CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3131CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3131 concepts to external registries.';
+    displayName: 'ISCO-3131 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface AnomalyFlag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedOperators: $ObjectMetadata.Link<PlantOperator, true>;
-      sourceReading: $ObjectMetadata.Link<TelemetryReading, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3131ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'flagId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Acknowledged'
+       *   display name: 'CanonicalTargetId'
        */
-      acknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,9 +193,9 @@ export interface AnomalyFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +211,39 @@ export interface AnomalyFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlagId'
-       */
-      flagId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingId'
+       *   display name: 'MappingRelation'
        */
-      readingId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionNotes'
+       *   display name: 'OntologyVerificationState'
        */
-      resolutionNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RepositoryAnchorId'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface AnomalyFlag extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AnomalyFlag';
+    rid: 'ri.Isco3131CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'flagId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AnomalyFlag = {
+export const Isco3131CrosswalkEdge = {
   type: 'object',
-  apiName: 'AnomalyFlag',
+  apiName: 'Isco3131CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'flagId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AnomalyFlag',
+    rid: 'ri.Isco3131CrosswalkEdge',
   },
-} satisfies AnomalyFlag & { internalDoNotUseMetadata: { rid: string } } as AnomalyFlag;
+} satisfies Isco3131CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3131CrosswalkEdge;

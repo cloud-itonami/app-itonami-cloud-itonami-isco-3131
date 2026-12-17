@@ -1,5 +1,3 @@
-export { acknowledgeAnomalyFlag } from './actions/acknowledgeAnomalyFlag.js';
-export { flagAnomalousTelemetry } from './actions/flagAnomalousTelemetry.js';
-export { recordAuditEntry } from './actions/recordAuditEntry.js';
-export { scheduleMaintenanceTask } from './actions/scheduleMaintenanceTask.js';
-export { updateOperatorShift } from './actions/updateOperatorShift.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
